@@ -30,10 +30,10 @@ export function Impact() {
           <Reveal className="lg:col-span-7">
             <figure className="glass ring-gradient relative flex h-full flex-col overflow-hidden rounded-3xl p-7 sm:p-9">
               <figcaption>
-                <h3 className="text-lg font-extrabold tracking-tight text-white">
+                <h3 className="text-lg font-extrabold tracking-tight text-fg">
                   Who our students are
                 </h3>
-                <p className="mt-1.5 text-[13px] text-aurora-100/50">
+                <p className="mt-1.5 text-[13px] text-fg-subtle">
                   Displacement status across the 2025 student body
                 </p>
               </figcaption>
@@ -56,9 +56,9 @@ export function Impact() {
                     }}
                   >
                     {/* Hover tooltip */}
-                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2.5 -translate-x-1/2 scale-95 rounded-lg border border-white/10 bg-ink-950/95 px-2.5 py-1.5 text-[11.5px] whitespace-nowrap text-white opacity-0 shadow-xl backdrop-blur transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
+                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2.5 -translate-x-1/2 scale-95 rounded-lg border border-line bg-surface/95 px-2.5 py-1.5 text-[11.5px] whitespace-nowrap text-fg opacity-0 shadow-xl backdrop-blur transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
                       <span className="font-bold">{slice.value}%</span>{" "}
-                      <span className="text-aurora-200/65">{slice.label}</span>
+                      <span className="text-fg-subtle">{slice.label}</span>
                     </span>
                   </div>
                 ))}
@@ -74,10 +74,10 @@ export function Impact() {
                       aria-hidden
                     />
                     <span>
-                      <span className="block text-lg leading-none font-extrabold text-white">
+                      <span className="block text-lg leading-none font-extrabold text-fg">
                         {slice.value}%
                       </span>
-                      <span className="mt-1 block text-[12px] leading-snug text-aurora-100/50">
+                      <span className="mt-1 block text-[12px] leading-snug text-fg-subtle">
                         {slice.label}
                       </span>
                     </span>
@@ -85,14 +85,14 @@ export function Impact() {
                 ))}
               </ul>
 
-              <p className="mt-6 max-w-md text-[12.5px] leading-relaxed text-pretty text-aurora-100/40">
+              <p className="mt-6 max-w-md text-[12.5px] leading-relaxed text-pretty text-fg-faint">
                 Students join from 46+ nationalities. Displacement status is
                 self-reported at application and recorded for the whole 2025
                 intake.
               </p>
 
-              <details className="group mt-auto border-t border-white/8 pt-5">
-                <summary className="cursor-pointer list-none text-[12px] font-semibold text-aurora-200/50 transition-colors hover:text-white">
+              <details className="group mt-auto border-t border-line pt-5">
+                <summary className="cursor-pointer list-none text-[12px] font-semibold text-fg-subtle transition-colors hover:text-fg">
                   <span className="inline-flex items-center gap-1.5">
                     <svg
                       viewBox="0 0 12 12"
@@ -108,7 +108,7 @@ export function Impact() {
                   </span>
                 </summary>
                 <table className="mt-4 w-full text-left text-[12.5px]">
-                  <thead className="text-aurora-200/45">
+                  <thead className="text-fg-faint">
                     <tr>
                       <th scope="col" className="pb-2 font-semibold">
                         Status
@@ -118,9 +118,9 @@ export function Impact() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="text-white/75">
+                  <tbody className="text-fg/75">
                     {displacement.map((slice) => (
-                      <tr key={slice.label} className="border-t border-white/6">
+                      <tr key={slice.label} className="border-t border-line">
                         <th scope="row" className="py-2 font-normal">
                           {slice.label}
                         </th>
@@ -139,10 +139,10 @@ export function Impact() {
           <Reveal delay={120} className="lg:col-span-5">
             <figure className="glass ring-gradient relative h-full overflow-hidden rounded-3xl p-7 sm:p-9">
               <figcaption>
-                <h3 className="text-lg font-extrabold tracking-tight text-white">
+                <h3 className="text-lg font-extrabold tracking-tight text-fg">
                   English Program, 2025
                 </h3>
-                <p className="mt-1.5 text-[13px] text-aurora-100/50">
+                <p className="mt-1.5 text-[13px] text-fg-subtle">
                   Applications received against seats we could offer
                 </p>
               </figcaption>
@@ -151,14 +151,14 @@ export function Impact() {
                 {funnel2025.map((stage) => (
                   <div key={stage.stage}>
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-[12.5px] text-aurora-100/60">
+                      <span className="text-[12.5px] text-fg-muted">
                         {stage.stage}
                       </span>
-                      <span className="text-xl font-extrabold text-white">
+                      <span className="text-xl font-extrabold text-fg">
                         {stage.value.toLocaleString("en-US")}
                       </span>
                     </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-[4px] bg-white/6">
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-[4px] bg-[color-mix(in_oklab,var(--color-chart-2)_16%,transparent)]">
                       <div
                         className="h-full rounded-[4px]"
                         style={{
@@ -172,16 +172,16 @@ export function Impact() {
               </div>
 
               <div className="mt-8 rounded-2xl border border-dawn-400/18 bg-dawn-500/8 p-5">
-                <div className="text-[clamp(2.25rem,4.5vw,3rem)] leading-none font-extrabold tracking-tight text-dawn-300">
+                <div className="text-[clamp(2.25rem,4.5vw,3rem)] leading-none font-extrabold tracking-tight text-accent">
                   {acceptanceRate}%
                 </div>
-                <p className="mt-2.5 text-[12.5px] leading-relaxed text-pretty text-aurora-100/60">
+                <p className="mt-2.5 text-[12.5px] leading-relaxed text-pretty text-fg-muted">
                   of applicants got a seat. The other {100 - acceptanceRate}% were
                   turned away for one reason — not enough tutors.
                 </p>
                 <a
                   href="#involved"
-                  className="mt-4 inline-flex text-[12.5px] font-bold text-dawn-300 underline decoration-dawn-400/40 underline-offset-4 transition-colors hover:text-dawn-200"
+                  className="mt-4 inline-flex text-[12.5px] font-bold text-accent underline decoration-dawn-400/40 underline-offset-4 transition-colors hover:text-accent"
                 >
                   Close that gap — become a tutor
                 </a>
@@ -194,11 +194,11 @@ export function Impact() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {impactFigures.map((figure, i) => (
             <Reveal key={figure.label} delay={i * 80}>
-              <div className="group rounded-2xl border border-white/8 bg-ink-900/45 p-6 transition-all duration-500 hover:border-white/16 hover:bg-ink-850/70">
-                <div className="text-3xl leading-none font-extrabold tracking-tight text-white">
+              <div className="group rounded-2xl border border-line bg-card p-6 transition-all duration-500 hover:border-line-strong hover:bg-card-hover">
+                <div className="text-3xl leading-none font-extrabold tracking-tight text-fg">
                   {figure.value}
                 </div>
-                <div className="mt-2.5 text-[12.5px] text-aurora-100/50">
+                <div className="mt-2.5 text-[12.5px] text-fg-subtle">
                   {figure.label}
                 </div>
               </div>

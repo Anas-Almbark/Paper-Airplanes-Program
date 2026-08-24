@@ -46,11 +46,11 @@ export function Mission() {
                 />
                 <div className="relative flex items-center gap-2.5">
                   <span className={`h-1.5 w-1.5 rounded-full ${item.dot}`} />
-                  <span className="text-[11px] font-bold tracking-[0.2em] text-white/55 uppercase">
+                  <span className="text-[11px] font-bold tracking-[0.2em] text-fg/55 uppercase">
                     Our {item.label}
                   </span>
                 </div>
-                <p className="relative mt-5 text-[clamp(1.05rem,1.7vw,1.35rem)] leading-[1.6] text-pretty text-white/88">
+                <p className="relative mt-5 text-[clamp(1.05rem,1.7vw,1.35rem)] leading-[1.6] text-pretty text-fg/88">
                   {item.text}
                 </p>
               </div>
@@ -61,7 +61,7 @@ export function Mission() {
         {/* Timeline */}
         <div className="relative mt-24">
           <Reveal>
-            <h3 className="text-center text-[11px] font-bold tracking-[0.24em] text-aurora-300/70 uppercase">
+            <h3 className="text-center text-[11px] font-bold tracking-[0.24em] text-accent-cool uppercase">
               A decade of learning continuity
             </h3>
           </Reveal>
@@ -86,10 +86,10 @@ export function Mission() {
                       <div className="font-serif text-2xl text-gradient-dawn">
                         {item.year}
                       </div>
-                      <div className="mt-1.5 text-sm font-bold text-white">
+                      <div className="mt-1.5 text-sm font-bold text-fg">
                         {item.title}
                       </div>
-                      <p className="mt-2 text-[13px] leading-relaxed text-pretty text-aurora-100/50">
+                      <p className="mt-2 text-[13px] leading-relaxed text-pretty text-fg-subtle">
                         {item.body}
                       </p>
                     </div>
@@ -104,7 +104,7 @@ export function Mission() {
         <Reveal delay={120}>
           <figure className="glass ring-gradient relative mx-auto mt-20 max-w-4xl overflow-hidden rounded-3xl px-8 py-12 text-center sm:px-14">
             <PlaneGlyph className="mx-auto h-7 w-7 animate-float text-dawn-400/80" />
-            <blockquote className="mt-6 font-serif text-[clamp(1.3rem,2.7vw,2rem)] leading-[1.45] text-balance text-white/92">
+            <blockquote className="mt-6 font-serif text-[clamp(1.3rem,2.7vw,2rem)] leading-[1.45] text-balance text-fg/92">
               Leveraging internet connectivity to expand educational access — and
               building{" "}
               <em className="text-gradient-dawn not-italic">
@@ -112,7 +112,7 @@ export function Mission() {
               </em>{" "}
               that extend mentoring far beyond the virtual classroom.
             </blockquote>
-            <figcaption className="mt-6 text-[12px] font-semibold tracking-[0.14em] text-aurora-200/50 uppercase">
+            <figcaption className="mt-6 text-[12px] font-semibold tracking-[0.14em] text-fg-subtle uppercase">
               Paper Airplanes · founded 2014 · {org.ein}
             </figcaption>
           </figure>

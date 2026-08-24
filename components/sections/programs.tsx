@@ -4,29 +4,31 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { ArrowRight, Check } from "@/components/ui/marks";
 
+/** `color` drives the cursor glow and the tick marks, and flips with the
+ *  theme so it stays legible on a pale surface as well as a dark one. */
 const ACCENTS = {
   aurora: {
-    color: "var(--color-aurora-400)",
-    text: "text-aurora-300",
-    chip: "bg-aurora-500/14 text-aurora-200",
+    color: "var(--accent-cool)",
+    text: "text-accent-cool",
+    chip: "bg-aurora-500/14 text-accent-cool",
     glow: "from-aurora-500/25",
   },
   iris: {
-    color: "var(--color-iris-400)",
-    text: "text-iris-300",
-    chip: "bg-iris-500/14 text-iris-300",
+    color: "var(--accent-iris)",
+    text: "text-accent-iris",
+    chip: "bg-iris-500/14 text-accent-iris",
     glow: "from-iris-500/25",
   },
   dawn: {
-    color: "var(--color-dawn-400)",
-    text: "text-dawn-300",
-    chip: "bg-dawn-500/14 text-dawn-200",
+    color: "var(--accent)",
+    text: "text-accent",
+    chip: "bg-dawn-500/14 text-accent",
     glow: "from-dawn-500/25",
   },
   mint: {
-    color: "var(--color-mint-400)",
-    text: "text-mint-300",
-    chip: "bg-mint-500/12 text-mint-300",
+    color: "var(--accent-mint)",
+    text: "text-accent-mint",
+    chip: "bg-mint-500/12 text-accent-mint",
     glow: "from-mint-500/20",
   },
 } as const;
@@ -84,11 +86,11 @@ export function Programs() {
                       {program.eyebrow}
                     </span>
 
-                    <h3 className="mt-5 text-[clamp(1.5rem,2.7vw,2.15rem)] leading-tight font-extrabold tracking-[-0.025em] text-white">
+                    <h3 className="mt-5 text-[clamp(1.5rem,2.7vw,2.15rem)] leading-tight font-extrabold tracking-[-0.025em] text-fg">
                       {program.name}
                     </h3>
 
-                    <p className="mt-3.5 max-w-xl text-[14.5px] leading-relaxed text-pretty text-aurora-100/58">
+                    <p className="mt-3.5 max-w-xl text-[14.5px] leading-relaxed text-pretty text-fg-muted">
                       {program.summary}
                     </p>
 
@@ -96,7 +98,7 @@ export function Programs() {
                       {program.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2.5 text-[13.5px] leading-snug text-white/78"
+                          className="flex items-start gap-2.5 text-[13.5px] leading-snug text-fg/78"
                         >
                           <span
                             className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full"
@@ -116,7 +118,7 @@ export function Programs() {
 
                     <div className="mt-auto pt-8">
                       {program.metrics.length > 0 && (
-                        <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-white/8 pt-6">
+                        <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
                           {program.metrics.map((metric) => (
                             <div key={metric.label}>
                               <div
@@ -124,7 +126,7 @@ export function Programs() {
                               >
                                 {metric.value}
                               </div>
-                              <div className="mt-0.5 text-[11px] tracking-wide text-aurora-200/45">
+                              <div className="mt-0.5 text-[11px] tracking-wide text-fg-faint">
                                 {metric.label}
                               </div>
                             </div>
@@ -134,7 +136,7 @@ export function Programs() {
 
                       <a
                         href="#involved"
-                        className="group/link mt-6 inline-flex items-center gap-1.5 text-[13px] font-bold text-white/85 transition-colors hover:text-white"
+                        className="group/link mt-6 inline-flex items-center gap-1.5 text-[13px] font-bold text-fg/85 transition-colors hover:text-fg"
                       >
                         {program.id === "legacy"
                           ? "Read the history"

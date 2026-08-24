@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { themeScript } from "@/components/ui/theme-toggle";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -49,16 +50,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04050d",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#04050d" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // themeScript sets data-theme before React hydrates.
+      suppressHydrationWarning
       className={`${jakarta.variable} ${instrument.variable} h-full antialiased`}
     >
+      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <body className="flex min-h-full flex-col">
         {/* Scroll reveals start at opacity 0 and are switched on by an
             IntersectionObserver. Without JS that observer never runs, so

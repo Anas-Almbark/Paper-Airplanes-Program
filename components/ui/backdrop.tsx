@@ -23,7 +23,7 @@ const PATHS = [
     d: "M -120 620 C 240 470, 520 700, 830 425 S 1250 170, 1580 250",
     dur: "23s",
     delay: "0s",
-    stroke: "var(--color-dawn-400)",
+    stroke: "var(--trail-1)",
     size: 26,
     opacity: 0.9,
   },
@@ -31,7 +31,7 @@ const PATHS = [
     d: "M -120 235 C 300 385, 645 115, 985 305 S 1305 525, 1580 415",
     dur: "31s",
     delay: "-8s",
-    stroke: "var(--color-aurora-400)",
+    stroke: "var(--trail-2)",
     size: 20,
     opacity: 0.7,
   },
@@ -39,7 +39,7 @@ const PATHS = [
     d: "M -100 800 C 380 735, 600 520, 985 630 S 1330 705, 1560 545",
     dur: "27s",
     delay: "-17s",
-    stroke: "var(--color-iris-400)",
+    stroke: "var(--trail-3)",
     size: 16,
     opacity: 0.55,
   },
@@ -130,7 +130,7 @@ export function Starfield({ className = "" }: { className?: string }) {
     [89, 66], [94, 22], [12, 88], [47, 68], [68, 91], [27, 52],
   ];
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
+    <div aria-hidden className={`starfield pointer-events-none absolute inset-0 ${className}`}>
       {stars.map(([left, top], i) => (
         <span
           key={i}

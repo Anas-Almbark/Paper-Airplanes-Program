@@ -55,18 +55,18 @@ export function HowItWorks() {
           <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
             {howItWorks.map((step, i) => (
               <Reveal key={step.step} delay={i * 110} as="li" className="h-full">
-                <div className="group relative flex h-full flex-col rounded-3xl border border-white/8 bg-ink-900/45 p-6 backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-white/16 hover:bg-ink-850/70">
+                <div className="group relative flex h-full flex-col rounded-3xl border border-line bg-card p-6 backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-line-strong hover:bg-card-hover">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-white/12 to-white/3 text-[13px] font-extrabold text-white ring-1 ring-white/10 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:scale-110">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-white/12 to-white/3 text-[13px] font-extrabold text-fg ring-1 ring-white/10 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:scale-110">
                       {step.step}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-dawn-400/70 shadow-[0_0_10px_2px_var(--color-dawn-500)] transition-transform duration-500 group-hover:scale-150" />
                   </div>
 
-                  <h3 className="mt-5 text-lg font-extrabold tracking-tight text-white">
+                  <h3 className="mt-5 text-lg font-extrabold tracking-tight text-fg">
                     {step.name}
                   </h3>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-pretty text-aurora-100/55">
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-pretty text-fg-muted">
                     {step.body}
                   </p>
 

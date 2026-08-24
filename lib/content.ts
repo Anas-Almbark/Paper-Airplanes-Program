@@ -292,7 +292,7 @@ export const portals = [
     blurb:
       "Your classes, your tutor, your homework and your certificates — in one place.",
     features: ["Session schedule", "Course materials", "Progress & attendance", "Certificates"],
-    accent: "var(--color-aurora-400)",
+    accent: "var(--accent-cool)",
   },
   {
     role: "Teacher",
@@ -300,7 +300,7 @@ export const portals = [
     blurb:
       "Run your cohort: lesson plans, attendance, feedback and student progress.",
     features: ["Class roster", "Lesson planning", "Attendance & grading", "Student feedback"],
-    accent: "var(--color-dawn-400)",
+    accent: "var(--accent)",
   },
   {
     role: "Admin",
@@ -308,7 +308,7 @@ export const portals = [
     blurb:
       "Applications, matching, semesters and reporting across every program.",
     features: ["Applications & matching", "Semester setup", "Program analytics", "User management"],
-    accent: "var(--color-iris-400)",
+    accent: "var(--accent-iris)",
   },
 ] as const;
 

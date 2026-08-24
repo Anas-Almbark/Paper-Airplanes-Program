@@ -13,14 +13,16 @@ export function PlaneMark(props: SVGProps<SVGSVGElement>) {
         fill="url(#plane-fold)"
       />
       <defs>
+        {/* Stops flip with the theme — the pale dark-mode gradient would
+            disappear against a white page. */}
         <linearGradient id="plane-body" x1="3" y1="4" x2="28" y2="27">
-          <stop stopColor="var(--color-dawn-300)" />
-          <stop offset="0.5" stopColor="var(--color-dawn-500)" />
-          <stop offset="1" stopColor="var(--color-iris-500)" />
+          <stop stopColor="var(--mark-a)" />
+          <stop offset="0.5" stopColor="var(--mark-b)" />
+          <stop offset="1" stopColor="var(--mark-c)" />
         </linearGradient>
         <linearGradient id="plane-fold" x1="12" y1="18" x2="29" y2="5">
-          <stop stopColor="var(--color-aurora-500)" />
-          <stop offset="1" stopColor="var(--color-aurora-200)" />
+          <stop stopColor="var(--mark-fold-a)" />
+          <stop offset="1" stopColor="var(--mark-fold-b)" />
         </linearGradient>
       </defs>
     </svg>

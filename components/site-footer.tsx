@@ -22,10 +22,10 @@ const SOCIALS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-white/8">
+    <footer className="relative border-t border-line">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,var(--color-ink-800)_0%,transparent_70%)] opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,var(--section-glow)_0%,transparent_70%)] opacity-70"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -35,16 +35,16 @@ export function SiteFooter() {
             <Link href="/" className="flex items-center gap-2.5">
               <PlaneMark className="h-8 w-8" />
               <span className="flex flex-col leading-none">
-                <span className="text-[15px] font-extrabold tracking-tight text-white">
+                <span className="text-[15px] font-extrabold tracking-tight text-fg">
                   Paper Airplanes
                 </span>
-                <span className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-aurora-200/55 uppercase">
+                <span className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-fg-subtle uppercase">
                   Learning Continuity
                 </span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-pretty text-aurora-100/50">
+            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-pretty text-fg-subtle">
               {org.tagline}. Bridging gaps in language, higher education and
               professional skills for individuals affected by conflict — since
               2014.
@@ -58,7 +58,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-all duration-300 hover:border-white/25 hover:bg-white/6 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-fg/60 transition-all duration-300 hover:border-line-strong hover:bg-tint hover:text-fg"
                 >
                   <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
                     <path d={social.path} />
@@ -72,7 +72,7 @@ export function SiteFooter() {
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
             {footerLinks.map((column) => (
               <div key={column.title}>
-                <h3 className="text-[11px] font-bold tracking-[0.16em] text-white/85 uppercase">
+                <h3 className="text-[11px] font-bold tracking-[0.16em] text-fg/85 uppercase">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -82,7 +82,7 @@ export function SiteFooter() {
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[13px] text-aurora-100/50 transition-colors duration-300 hover:text-white"
+                        className="text-[13px] text-fg-subtle transition-colors duration-300 hover:text-fg"
                       >
                         {link.label}
                       </a>
@@ -94,17 +94,17 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/8 pt-8 sm:flex-row sm:items-center">
-          <p className="text-[12px] text-aurora-200/40">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <p className="text-[12px] text-fg-faint">
             Copyright © {new Date().getFullYear()} {org.name} | {org.ein}
           </p>
-          <p className="text-[12px] text-aurora-200/40">
+          <p className="text-[12px] text-fg-faint">
             Content sourced from{" "}
             <a
               href={org.website}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+              className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-fg"
             >
               paper-airplanes.org
             </a>

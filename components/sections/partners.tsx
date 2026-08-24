@@ -24,7 +24,7 @@ function Row({
         {[...items, ...items].map((name, i) => (
           <span
             key={`${name}-${i}`}
-            className="flex shrink-0 items-center gap-2.5 rounded-full border border-white/8 bg-ink-900/60 px-5 py-3 text-[13.5px] font-semibold whitespace-nowrap text-white/72 transition-colors duration-300 hover:border-white/18 hover:text-white"
+            className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-card-hover px-5 py-3 text-[13.5px] font-semibold whitespace-nowrap text-fg/72 transition-colors duration-300 hover:border-line-strong hover:text-fg"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-aurora-400/60" />
             {name}
@@ -67,7 +67,7 @@ export function Partners() {
             href="https://www.paper-airplanes.org/partner-with-us"
             target="_blank"
             rel="noreferrer"
-            className="group glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-semibold text-white transition-colors duration-300 hover:bg-white/10"
+            className="group glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-semibold text-fg transition-colors duration-300 hover:bg-tint-2"
           >
             Become a partner organisation
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

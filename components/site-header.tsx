@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav, org } from "@/lib/content";
 import { ArrowRight, PlaneMark } from "@/components/ui/marks";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,7 +29,7 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[var(--ease-out-expo)] ${
         scrolled
-          ? "border-b border-white/8 bg-ink-950/72 backdrop-blur-xl"
+          ? "border-b border-line bg-surface/80 backdrop-blur-xl"
           : "border-b border-transparent"
       }`}
     >
@@ -43,10 +44,10 @@ export function SiteHeader() {
             <span className="absolute inset-0 -z-10 rounded-full bg-dawn-500/40 blur-lg" />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-[15px] font-extrabold tracking-tight text-white">
+            <span className="text-[15px] font-extrabold tracking-tight text-fg">
               Paper Airplanes
             </span>
-            <span className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-aurora-200/55 uppercase">
+            <span className="mt-0.5 text-[10px] font-medium tracking-[0.16em] text-fg-subtle uppercase">
               Learning Continuity
             </span>
           </span>
@@ -59,7 +60,7 @@ export function SiteHeader() {
               <div key={item.label} className="group relative">
                 <a
                   href={item.href}
-                  className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium text-aurora-200/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium text-fg-muted transition-colors hover:text-fg"
                 >
                   {item.label}
                   <svg
@@ -75,17 +76,17 @@ export function SiteHeader() {
                 </a>
 
                 <div className="pointer-events-none absolute top-full left-1/2 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 ease-[var(--ease-out-expo)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
-                  <div className="glass ring-gradient relative overflow-hidden rounded-2xl p-2 shadow-2xl shadow-black/60">
+                  <div className="glass ring-gradient relative overflow-hidden rounded-2xl p-2 shadow-2xl shadow-fg/15">
                     {item.children.map((child) => (
                       <a
                         key={child.label}
                         href={child.href}
-                        className="flex flex-col gap-0.5 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-white/6"
+                        className="flex flex-col gap-0.5 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-tint"
                       >
-                        <span className="text-[13.5px] font-semibold text-white">
+                        <span className="text-[13.5px] font-semibold text-fg">
                           {child.label}
                         </span>
-                        <span className="text-[11.5px] text-aurora-200/50">
+                        <span className="text-[11.5px] text-fg-subtle">
                           {child.hint}
                         </span>
                       </a>
@@ -97,7 +98,7 @@ export function SiteHeader() {
               <a
                 key={item.label}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-aurora-200/70 transition-colors hover:text-white"
+                className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-fg-muted transition-colors hover:text-fg"
               >
                 {item.label}
               </a>
@@ -106,15 +107,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle className="hidden sm:flex" />
           <a
             href="#portal"
-            className="hidden rounded-full border border-white/12 px-4 py-2 text-[13px] font-semibold text-white/85 transition-colors hover:border-white/25 hover:bg-white/6 sm:block"
+            className="hidden rounded-full border border-line px-4 py-2 text-[13px] font-semibold text-fg/85 transition-colors hover:border-line-strong hover:bg-tint sm:block"
           >
             Sign in
           </a>
           <a
             href="#involved"
-            className="group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-dawn-500 to-dawn-400 px-4.5 py-2 text-[13px] font-bold text-ink-950 transition-transform duration-300 hover:scale-[1.03] sm:flex sm:items-center sm:gap-1.5"
+            className="group relative hidden overflow-hidden rounded-full bg-gradient-to-r from-dawn-500 to-dawn-400 px-4.5 py-2 text-[13px] font-bold text-on-accent transition-transform duration-300 hover:scale-[1.03] sm:flex sm:items-center sm:gap-1.5"
           >
             Donate
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -125,16 +127,16 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line lg:hidden"
           >
             <span className="relative block h-3 w-4.5">
               <span
-                className={`absolute left-0 block h-0.5 w-full rounded bg-white transition-all duration-300 ${
+                className={`absolute left-0 block h-0.5 w-full rounded bg-fg transition-all duration-300 ${
                   open ? "top-1.5 rotate-45" : "top-0"
                 }`}
               />
               <span
-                className={`absolute left-0 block h-0.5 w-full rounded bg-white transition-all duration-300 ${
+                className={`absolute left-0 block h-0.5 w-full rounded bg-fg transition-all duration-300 ${
                   open ? "top-1.5 -rotate-45" : "top-3"
                 }`}
               />
@@ -145,7 +147,7 @@ export function SiteHeader() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-ink-950/96 backdrop-blur-2xl transition-all duration-400 ease-[var(--ease-out-expo)] lg:hidden ${
+        className={`fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-surface/95 backdrop-blur-2xl transition-all duration-400 ease-[var(--ease-out-expo)] lg:hidden ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0"
@@ -153,11 +155,11 @@ export function SiteHeader() {
       >
         <nav className="flex flex-col gap-1 px-5 py-8">
           {nav.map((item) => (
-            <div key={item.label} className="border-b border-white/6 py-3">
+            <div key={item.label} className="border-b border-line py-3">
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block text-lg font-bold text-white"
+                className="block text-lg font-bold text-fg"
               >
                 {item.label}
               </a>
@@ -168,7 +170,7 @@ export function SiteHeader() {
                       key={child.label}
                       href={child.href}
                       onClick={() => setOpen(false)}
-                      className="text-sm text-aurora-200/60"
+                      className="text-sm text-fg-subtle"
                     >
                       {child.label}
                     </a>
@@ -182,17 +184,24 @@ export function SiteHeader() {
             <a
               href="#portal"
               onClick={() => setOpen(false)}
-              className="rounded-full border border-white/15 py-3 text-center text-sm font-semibold text-white"
+              className="rounded-full border border-line-strong py-3 text-center text-sm font-semibold text-fg"
             >
               Sign in to the portal
             </a>
             <a
               href="#involved"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-gradient-to-r from-dawn-500 to-dawn-400 py-3 text-center text-sm font-bold text-ink-950"
+              className="rounded-full bg-gradient-to-r from-dawn-500 to-dawn-400 py-3 text-center text-sm font-bold text-on-accent"
             >
               Donate
             </a>
+
+            <div className="mt-3 flex items-center justify-between rounded-full border border-line px-4 py-2">
+              <span className="text-[13px] font-semibold text-fg-muted">
+                Theme
+              </span>
+              <ThemeToggle />
+            </div>
           </div>
         </nav>
       </div>

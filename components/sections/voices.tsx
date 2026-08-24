@@ -49,7 +49,7 @@ export function Voices() {
                     aria-selected={active}
                     onClick={() => setTab(item.id)}
                     className={`relative rounded-full px-5 py-2.5 text-[13px] font-semibold transition-colors duration-300 ${
-                      active ? "text-ink-950" : "text-aurora-100/60 hover:text-white"
+                      active ? "text-on-accent" : "text-fg-muted hover:text-fg"
                     }`}
                   >
                     {active && (
@@ -74,11 +74,11 @@ export function Voices() {
                 >
                   &ldquo;
                 </span>
-                <blockquote className="-mt-4 mb-6 text-[14px] leading-relaxed text-pretty text-white/85">
+                <blockquote className="-mt-4 mb-6 text-[14px] leading-relaxed text-pretty text-fg/85">
                   {item.quote}
                 </blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 border-t border-white/8 pt-5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-dawn-400/85 to-iris-500/85 text-[12px] font-extrabold text-ink-950">
+                <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-dawn-400/85 to-iris-500/85 text-[12px] font-extrabold text-on-accent">
                     {item.name
                       .split(" ")
                       .slice(0, 2)
@@ -86,10 +86,10 @@ export function Voices() {
                       .join("")}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-bold text-white">
+                    <span className="block truncate text-[13px] font-bold text-fg">
                       {item.name}
                     </span>
-                    <span className="block text-[11.5px] text-aurora-200/50">
+                    <span className="block text-[11.5px] text-fg-subtle">
                       {item.role}
                     </span>
                   </span>
@@ -102,7 +102,7 @@ export function Voices() {
         {/* Where they landed */}
         <Reveal delay={120}>
           <div className="mt-20">
-            <h3 className="text-center text-[11px] font-bold tracking-[0.24em] text-aurora-300/70 uppercase">
+            <h3 className="text-center text-[11px] font-bold tracking-[0.24em] text-accent-cool uppercase">
               Where our students landed
             </h3>
           </div>
@@ -111,11 +111,11 @@ export function Voices() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {spotlights.map((item, i) => (
             <Reveal key={item.name} delay={i * 80} className="h-full">
-              <div className="group relative flex h-full items-start gap-4 rounded-2xl border border-white/8 bg-ink-900/45 p-5 transition-all duration-500 hover:border-white/16 hover:bg-ink-850/70">
+              <div className="group relative flex h-full items-start gap-4 rounded-2xl border border-line bg-card p-5 transition-all duration-500 hover:border-line-strong hover:bg-card-hover">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-mint-500/12 ring-1 ring-mint-400/20">
                   <svg
                     viewBox="0 0 20 20"
-                    className="h-4 w-4 text-mint-300"
+                    className="h-4 w-4 text-accent-mint"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"
@@ -127,14 +127,14 @@ export function Voices() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[13.5px] font-bold text-white">
+                    <span className="text-[13.5px] font-bold text-fg">
                       {item.name}
                     </span>
-                    <span className="rounded-full bg-white/6 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-aurora-200/60 uppercase">
+                    <span className="rounded-full bg-tint px-2 py-0.5 text-[10px] font-semibold tracking-wide text-fg-subtle uppercase">
                       {item.tag}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[13px] leading-snug text-pretty text-aurora-100/55">
+                  <p className="mt-1.5 text-[13px] leading-snug text-pretty text-fg-muted">
                     {item.outcome}
                   </p>
                 </div>
@@ -146,17 +146,17 @@ export function Voices() {
           <Reveal delay={spotlights.length * 80} className="h-full">
             <a
               href="#involved"
-              className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-dashed border-white/14 bg-transparent p-5 transition-all duration-500 hover:border-dawn-400/45 hover:bg-dawn-500/6"
+              className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-dashed border-line-strong bg-transparent p-5 transition-all duration-500 hover:border-dawn-400/45 hover:bg-dawn-500/6"
             >
               <span>
-                <span className="block text-[13.5px] font-bold text-white">
+                <span className="block text-[13.5px] font-bold text-fg">
                   Your story next
                 </span>
-                <span className="mt-1.5 block text-[13px] leading-snug text-aurora-100/55">
+                <span className="mt-1.5 block text-[13px] leading-snug text-fg-muted">
                   Applications open every spring and fall
                 </span>
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-dawn-300" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-fg/50 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent" />
             </a>
           </Reveal>
         </div>

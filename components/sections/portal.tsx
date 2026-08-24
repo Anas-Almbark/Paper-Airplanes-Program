@@ -24,7 +24,7 @@ export function Portal() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,var(--color-ink-800)_0%,transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,var(--section-glow)_0%,transparent_65%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -75,10 +75,10 @@ export function Portal() {
                     </svg>
                   </span>
 
-                  <h3 className="mt-6 text-2xl font-extrabold tracking-tight text-white">
+                  <h3 className="mt-6 text-2xl font-extrabold tracking-tight text-fg">
                     {portal.role}
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-pretty text-aurora-100/58">
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-pretty text-fg-muted">
                     {portal.blurb}
                   </p>
 
@@ -86,7 +86,7 @@ export function Portal() {
                     {portal.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-2.5 text-[13px] text-white/72"
+                        className="flex items-center gap-2.5 text-[13px] text-fg/72"
                       >
                         <span
                           className="h-1 w-1 shrink-0 rounded-full"
@@ -100,7 +100,7 @@ export function Portal() {
                   <div className="mt-auto pt-8">
                     <Link
                       href={portal.href}
-                      className="group/btn flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/4 px-5 py-3.5 text-[13.5px] font-bold text-white transition-all duration-400 hover:border-white/20 hover:bg-white/8"
+                      className="group/btn flex items-center justify-between gap-3 rounded-2xl border border-line bg-tint px-5 py-3.5 text-[13.5px] font-bold text-fg transition-all duration-400 hover:border-line-strong hover:bg-tint-2"
                     >
                       Enter the {portal.role.toLowerCase()} portal
                       <ArrowRight
